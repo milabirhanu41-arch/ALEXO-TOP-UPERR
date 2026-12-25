@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ALEXO GAME STORE</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;500;600;700;800&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #07090f;
+      --bg-card: rgba(17, 22, 36, 0.92);
+      --border: rgba(255, 255, 255, 0.1);
+      --accent: #00e5ff;
+      --accent-2: #ffb800;
+      --success: #00e676;
+      --text: #f3f6fc;
+      --muted: #8e9bb5;
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: "Noto Sans Ethiopic", "Rajdhani", system-ui, sans-serif;
+      background: radial-gradient(circle at 50% 0%, #131d38 0%, #07090f 65%);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 48px;
+    }
+
+    .app { max-width: 520px; margin: 0 auto; padding: 14px; }
+
+    .header {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 14px 16px; border-radius: 20px;
+      background: linear-gradient(135deg, rgba(0, 229, 255, 0.16), rgba(255, 59, 107, 0.14));
+      border: 1px solid var(--border); margin-bottom: 14px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-badge {
+      width: 44px; height: 44px; border-radius: 13px;
+      background: linear-gradient(135deg, var(--accent), #0077ff);
+      display: grid; place-items: center; font-family: "Rajdhani", sans-serif;
+      font-weight: 700; font-size: 20px; color: #05101a;
+    }
+    .brand h1 { margin: 0; font-size: 19px; line-height: 1.1; }
+    .brand p { margin: 2px 0 0; font-size: 11px; color: var(--muted); }
+
+    .lang-btn, .back-btn {
+      background: rgba(255, 255, 255, 0.08); border: 1px solid var(--border);
+      color: var(--text); padding: 7px 12px; border-radius: 11px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .back-btn { color: var(--accent); }
+
+    .section-head { display: flex; align-items: center; justify-content: space-between; margin: 12px 2px 8px; }
+    .section-head h2 { margin: 0; font-size: 15px; font-weight: 700; }
+
+    .stepper {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 10px 0 12px;
+    }
+    .step-pill {
+      text-align: center; padding: 8px 6px; border-radius: 12px; font-size: 11.5px; font-weight: 700;
+      background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border); color: var(--muted);
+    }
+    .step-pill.active { border-color: var(--accent); color: #fff; background: rgba(0, 229, 255, 0.16); }
+    .step-pill.done { border-color: var(--success); color: var(--success); background: rgba(0, 230, 118, 0.12); }
+
+    .game-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .game-card {
+      border-radius: var(--radius); background: var(--bg-card); border: 1px solid var(--border);
+      padding: 12px; cursor: pointer; text-align: left;
+    }
+    .game-art {
+      width: 100%; height: 64px; border-radius: 12px; display: flex; align-items: center; justify-content: center;
+      margin-bottom: 8px; font-family: "Rajdhani", sans-serif; font-weight: 700; font-size: 19px; color: #fff;
+    }
+    .art-pubg { background: linear-gradient(135deg, #1b2845, #ff3b6b); }
+    .art-freefire { background: linear-gradient(135deg, #3b1d0e, #ffb800); }
+    .art-codm { background: linear-gradient(135deg, #0d212b, #00e5ff); }
+    .art-tiktok { background: linear-gradient(135deg, #121212, #ff0050); }
+    .game-name { font-size: 14px; font-weight: 700; }
+    .game-sub { font-size: 11px; color: var(--muted); }
+
+    .tabs { display: flex; gap: 8px; overflow-x: auto; margin: 10px 0; scrollbar-width: none; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      flex: 0 0 auto; padding: 9px 13px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--bg-card); color: var(--muted); font-size: 12.5px; font-weight: 700; cursor: pointer;
+    }
+    .tab-btn.active { border-color: var(--accent); color: #fff; background: rgba(0, 229, 255, 0.18); }
+
+    .pkg-list { display: grid; gap: 8px; }
+    .pkg-item {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 14px; border-radius: 14px; background: var(--bg-card); border: 1px solid var(--border); cursor: pointer;
+    }
+    .pkg-item.selected { border-color: var(--accent); background: rgba(0, 229, 255, 0.12); }
+    .pkg-title { font-size: 13.5px; font-weight: 700; }
+    .pkg-tag { font-size: 11px; color: var(--muted); }
+    .pkg-price { font-family: "Rajdhani", sans-serif; font-size: 16px; font-weight: 700; color: var(--accent-2); }
+
+    .panel {
+      margin-top: 12px; padding: 14px; border-radius: var(--radius);
+      background: var(--bg-card); border: 1px solid var(--border);
+    }
+    .label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin: 10px 0 5px; }
+    .label:first-child { margin-top: 0; }
+    .row { display: flex; gap: 8px; }
+    .input {
+      flex: 1; width: 100%; padding: 11px 13px; border-radius: 12px;
+      border: 1px solid var(--border); background: #070b14; color: var(--text); font-size: 14px; outline: none;
+    }
+    .input:focus { border-color: var(--accent); }
+    .verify-btn {
+      padding: 0 14px; border-radius: 12px; border: 1px solid var(--accent);
+      background: rgba(0, 229, 255, 0.15); color: var(--accent); font-weight: 800; font-size: 12px; cursor: pointer; white-space: nowrap;
+    }
+    .verify-msg { font-size: 12px; color: var(--muted); margin-top: 6px; min-height: 18px; }
+
+    .pay-list { display: grid; gap: 8px; }
+    .pay-card {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 11px 12px; border-radius: 14px; background: #090e1a; border: 1px solid var(--border); cursor: pointer;
+    }
+    .pay-card.selected { border-color: var(--success); }
+    .pay-acc { font-family: "Rajdhani", sans-serif; font-size: 15px; font-weight: 700; color: var(--accent); }
+    .pay-sub { font-size: 11px; color: var(--muted); }
+    .copy-btn {
+      padding: 6px 10px; border-radius: 9px; border: 1px solid rgba(0, 229, 255, 0.4);
+      background: rgba(0, 229, 255, 0.14); color: var(--accent); font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+
+    .submit-btn {
+      width: 100%; margin-top: 13px; padding: 13px; border: none; border-radius: 14px;
+      background: linear-gradient(135deg, var(--accent), #0077ff); color: #041019;
+      font-size: 15px; font-weight: 800; cursor: pointer;
+    }
+    .submit-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .receipt {
+      margin-top: 12px; padding: 14px; border-radius: 16px;
+      background: rgba(0, 230, 118, 0.12); border: 1px solid rgba(0, 230, 118, 0.45); display: none;
+    }
+    .receipt.show { display: block; }
+
+    .toast {
+      position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%) translateY(80px);
+      background: #0d1526; color: var(--text); border: 1px solid var(--accent);
+      padding: 9px 15px; border-radius: 11px; font-size: 12.5px; font-weight: 700; transition: transform 0.2s ease; z-index: 99;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <div class="brand-badge">AG</div>
+        <div>
+          <h1>ALEXO GAME STORE</h1>
+          <p>Step-by-Step Top-Up • CBE &amp; Telebirr</p>
+        </div>
+      </div>
+      <button class="lang-btn" id="langBtn" type="button">EN / አማ</button>
+    </header>
+
+    <section id="gamesSection">
+      <div class="section-head"><h2 id="gamesTitle">🎮 ጨዋታ ይምረጡ</h2></div>
+      <div class="game-grid" id="gameGrid"></div>
+    </section>
+
+    <section id="storeSection" class="hidden">
+      <div class="section-head">
+        <h2 id="selectedGameTitle">Packages</h2>
+        <button class="back-btn" id="backBtn" type="button">← ጨዋታ ቀይር</button>
+      </div>
+
+      <div class="stepper">
+        <div class="step-pill active" id="step1Pill">1. Username / ID</div>
+        <div class="step-pill" id="step2Pill">2. ID Check</div>
+        <div class="step-pill" id="step3Pill">3. Payment</div>
+      </div>
+
+      <div class="tabs hidden" id="pubgTabs">
+        <button class="tab-btn active" data-tab="uc" type="button">💎 UC</button>
+        <button class="tab-btn" data-tab="prime" type="button">👑 Prime / Prime Plus</button>
+        <button class="tab-btn" data-tab="mythic" type="button">🧧 Mythic Forge</button>
+      </div>
+
+      <div class="pkg-list" id="pkgList"></div>
+
+      <!-- STEP 1 & 2: USERNAME / ID + ID CHECK -->
+      <div class="panel" id="stepIdPanel">
+        <label class="label" for="playerIdInput" id="idLabel">1. Username / Player ID ያስገቡ</label>
+        <div class="row">
+          <input class="input" id="playerIdInput" type="text" placeholder="e.g. @username or 5123456789" />
+          <button class="verify-btn" id="verifyBtn" type="button">Check ID</button>
+        </div>
+        <div class="verify-msg" id="verifyMsg">መጀመሪያ Username/ID አስገብተው Check ID ይጫኑ።</div>
+      </div>
+
+      <!-- STEP 3: PAYMENT METHOD (UNLOCKED AFTER ID CHECK) -->
+      <div class="panel hidden" id="stepPaymentPanel">
+        <div class="label" id="payLabel">3. Payment Method ይምረጡ (Tap Copy)</div>
+        <div class="pay-list" id="payList"></div>
+
+        <label class="label" for="txRefInput">Transaction Ref / TXN</label>
+        <input class="input" id="txRefInput" type="text" placeholder="e.g. FT26360XXXX" />
+
+        <button class="submit-btn" id="submitBtn" type="button" disabled>ትዕዛዝ ያረጋግጡ</button>
+      </div>
+
+      <div class="receipt" id="receiptBox"></div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const API_CONFIG = {
+      baseUrl: "https://YOUR-RENDER-SERVICE.onrender.com",
+      verifyIdPath: "/api/verify-id",
+      orderTopupPath: "/api/order-and-topup"
+    };
+
+    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+    if (tg) { tg.ready(); tg.expand(); }
+
+    const PAYMENTS = [
+      { id: "cbe", title: "CBE", account: "1000670104994", holder: "MELAKU MESAY" },
+      { id: "telebirr", title: "Telebirr", account: "0907981883", holder: "MASAMO" }
+    ];
+
+    const GAMES = [
+      {
+        id: "pubg", name: "PUBG Mobile", sub: "UC • Prime • Mythic Forge", artClass: "art-pubg", art: "PUBG",
+        placeholder: "e.g. 5123456789",
+        categories: {
+          uc: [
+            { name: "60 UC", price: 200, tag: "Instant" },
+            { name: "120 UC", price: 380, tag: "Instant" },
+            { name: "180 UC", price: 550, tag: "Instant" },
+            { name: "325 UC", price: 930, tag: "Popular" },
+            { name: "385 UC", price: 1100, tag: "Instant" },
+            { name: "660 UC", price: 1800, tag: "Popular" },
+            { name: "720 UC", price: 2000, tag: "Instant" },
+            { name: "780 UC", price: 2150, tag: "Instant" },
+            { name: "985 UC", price: 2750, tag: "Instant" },
+            { name: "1800 UC", price: 4450, tag: "Best Value" },
+            { name: "2125 UC", price: 5400, tag: "Best Value" },
+            { name: "3850 UC", price: 9000, tag: "VIP" }
+          ],
+          prime: [
+            { name: "Prime (1 Month)", price: 200, tag: "Subscription" },
+            { name: "Prime (3 Months)", price: 650, tag: "Subscription" },
+            { name: "Prime Plus (1 Month)", price: 1800, tag: "Subscription" },
+            { name: "
