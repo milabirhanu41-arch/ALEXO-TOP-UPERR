@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ALEXO GAME STORE</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #020817;
+  min-height: 100vh;
+}
+
+.store {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  margin: auto;
+}
+
+.store img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.games {
+  position: absolute;
+  top: 48%;
+  left: 2%;
+  width: 96%;
+  height: 34%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 2%;
+}
+
+.games a {
+  display: block;
+  border-radius: 15px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+</style>
+</head>
+
+<body>
+
+<div class="store">
+
+  <img src="alexo-bg.png" alt="ALEXO GAME STORE">
+
+  <div class="games">
+
+    <a href="#pubg" aria-label="PUBG Mobile"></a>
+
+    <a href="#cod" aria-label="Call of Duty"></a>
+
+    <a href="#freefire" aria-label="Free Fire"></a>
+
+    <a href="#tiktok" aria-label="TikTok Coins"></a>
+
+  </div>
+
+</div>
+
+</body>
+</html>
