@@ -1,0 +1,738 @@
+
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>ALEXO GAME STORE</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+<style>
+:root {
+--bg:#07090f;
+--card:rgba(10,20,44,.88);
+--card2:rgba(7,13,28,.95);
+--line:rgba(0,229,255,.55);
+--cyan:#00e5ff;
+--gold:#ffd400;
+--green:#00e676;
+--text:#f4f7fc;
+--muted:#b7c6e0;
+}
+
+* {
+box-sizing:border-box;
+-webkit-tap-highlight-color:transparent;
+}
+
+body {
+margin:0;
+font-family:system-ui,sans-serif;
+background:
+linear-gradient(180deg,
+rgba(3,7,20,.35),
+rgba(3,7,20,.78)),
+url("alexo-bg.png") center top / 100% auto repeat-y,
+#030817;
+background-attachment:scroll;
+color:var(--text);
+min-height:100vh;
+padding:14px 14px 48px;
+}
+
+.app {max-width:520px;margin:auto;}
+
+.header {
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:10px;
+padding:13px 15px;
+border-radius:18px;
+background:linear-gradient(135deg,rgba(0,229,255,.24),rgba(8,16,36,.92));
+border:1.5px solid var(--line);
+box-shadow:0 0 18px rgba(0,229,255,.28);
+margin-bottom:12px;
+backdrop-filter:blur(8px);
+}
+
+.brand {display:flex;align-items:center;gap:11px;}
+
+.brand-badge {
+width:42px;height:42px;
+border-radius:12px;
+display:grid;place-items:center;
+background:linear-gradient(#ffe63b,#f59e00);
+color:#05101a;
+font-weight:900;
+}
+
+.brand h1 {margin:0;font-size:17px;}
+.brand p {margin:2px 0 0;font-size:11px;color:var(--muted);}
+
+.btn {
+background:rgba(8,16,34,.9);
+border:1.5px solid var(--line);
+color:var(--text);
+padding:8px 11px;
+border-radius:10px;
+font-size:12px;
+font-weight:800;
+cursor:pointer;
+}
+
+.btn-cyan {
+color:var(--cyan);
+border-color:var(--cyan);
+background:rgba(0,229,255,.18);
+}
+
+.stepper {
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:6px;
+margin:10px 0 12px;
+}
+
+.pill {
+text-align:center;
+padding:8px 5px;
+border-radius:11px;
+font-size:11px;
+font-weight:800;
+background:var(--card2);
+border:1.5px solid var(--line);
+color:var(--muted);
+}
+
+.pill.active {
+border-color:var(--cyan);
+color:white;
+background:rgba(0,229,255,.24);
+}
+
+.pill.done {
+border-color:var(--green);
+color:var(--green);
+}
+
+.grid {
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:10px;
+}
+
+.game-card {
+background:linear-gradient(180deg,rgba(10,24,54,.92),rgba(6,12,26,.96));
+border:2px solid var(--cyan);
+box-shadow:0 0 18px rgba(0,229,255,.3);
+padding:10px;
+cursor:pointer;
+text-align:left;
+color:var(--text);
+border-radius:15px;
+}
+
+.game-img-wrap {
+width:100%;
+aspect-ratio:1/1;
+border-radius:10px;
+overflow:hidden;
+background:var(--card2);
+margin-bottom:8px;
+border:1px solid var(--line);
+}
+
+.game-img-wrap img {
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+.game-name {font-size:14px;font-weight:900;}
+.game-sub {font-size:11px;color:var(--muted);}
+
+.game-open {
+margin-top:8px;
+display:inline-block;
+padding:6px 14px;
+border-radius:999px;
+background:linear-gradient(#ffe94d,#f59e00);
+color:#07101d;
+font-size:11px;
+font-weight:900;
+}
+
+.tabs {
+display:flex;
+gap:8px;
+overflow-x:auto;
+margin:10px 0;
+}
+
+.tab {
+padding:8px 13px;
+border-radius:11px;
+border:1.5px solid var(--line);
+background:var(--card);
+color:var(--muted);
+font-weight:800;
+}
+
+.tab.active {
+border-color:var(--cyan);
+color:white;
+background:rgba(0,229,255,.24);
+}
+
+.list {
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:8px;
+}
+
+.pkg {
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:6px;
+padding:10px;
+border-radius:14px;
+background:linear-gradient(180deg,rgba(12,26,56,.95),rgba(7,13,28,.97));
+border:1.5px solid var(--line);
+cursor:pointer;
+}
+
+.pkg.sel {
+border-color:var(--gold);
+background:rgba(255,212,0,.18);
+}
+
+.pkg-left {
+display:flex;
+align-items:center;
+gap:7px;
+min-width:0;
+}
+
+.pkg-left b {font-size:12px;}
+
+.pkg-img {
+width:36px;
+height:36px;
+border-radius:9px;
+object-fit:cover;
+}
+
+.price {
+font-weight:900;
+color:var(--gold);
+white-space:nowrap;
+font-size:11px;
+}
+
+.panel {
+margin-top:12px;
+padding:14px;
+border-radius:16px;
+background:var(--card);
+border:1.5px solid var(--line);
+box-shadow:0 0 16px rgba(0,229,255,.2);
+}
+
+.lbl {
+display:block;
+font-size:12px;
+font-weight:800;
+color:var(--muted);
+margin:10px 0 5px;
+}
+
+.row {display:flex;gap:8px;}
+
+.inp {
+flex:1;
+width:100%;
+padding:11px 12px;
+border-radius:12px;
+border:1.5px solid var(--line);
+background:var(--card2);
+color:white;
+font-size:14px;
+outline:none;
+min-width:0;
+}
+
+.msg {font-size:12px;color:var(--muted);margin-top:7px;}
+
+.pay-card {
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:8px;
+padding:11px;
+border-radius:13px;
+background:var(--card2);
+border:1.5px solid var(--line);
+margin-bottom:8px;
+cursor:pointer;
+}
+
+.pay-card.sel {border-color:var(--green);}
+
+.pay-left {display:flex;align-items:center;gap:9px;}
+
+.pay-img {
+width:40px;
+height:40px;
+border-radius:9px;
+object-fit:cover;
+background:white;
+}
+
+.submit {
+width:100%;
+margin-top:12px;
+padding:13px;
+border:1.5px solid #fff3a1;
+border-radius:999px;
+background:linear-gradient(#ffe94d,#f59e00);
+color:#05101a;
+font-size:15px;
+font-weight:900;
+cursor:pointer;
+}
+
+.submit:disabled {opacity:.45;}
+
+.receipt {
+margin-top:12px;
+padding:14px;
+border-radius:15px;
+background:rgba(0,230,118,.16);
+border:1.5px solid var(--green);
+display:none;
+font-size:13px;
+line-height:1.6;
+}
+
+.receipt.show {display:block;}
+
+.toast {
+position:fixed;
+left:50%;
+bottom:18px;
+transform:translateX(-50%) translateY(80px);
+background:#0d1526;
+color:white;
+border:1.5px solid var(--cyan);
+padding:10px 15px;
+border-radius:11px;
+transition:.2s;
+z-index:99;
+}
+
+.toast.show {transform:translateX(-50%) translateY(0);}
+.hidden {display:none!important;}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<header class="header">
+<div class="brand">
+<div class="brand-badge">AG</div>
+<div>
+<h1>ALEXO GAME STORE</h1>
+<p>Gaming Top-Up Store</p>
+</div>
+</div>
+<button class="btn" id="langBtn">EN / አማ</button>
+</header>
+
+<section id="gamesSec">
+<div class="grid" id="gameGrid"></div>
+</section>
+
+<section id="storeSec" class="hidden">
+
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+<h2 id="gameTitle" style="font-size:16px;">Game</h2>
+<button class="btn btn-cyan" id="backBtn">← Back</button>
+</div>
+
+<div class="stepper">
+<div class="pill active" id="p1">1. Package</div>
+<div class="pill" id="p2">2. ID Check</div>
+<div class="pill" id="p3">3. Payment</div>
+</div>
+
+<div class="tabs hidden" id="pubgTabs">
+<button class="tab active" data-tab="uc">💎 UC</button>
+<button class="tab" data-tab="prime">👑 Prime</button>
+<button class="tab" data-tab="mythic">🧧 Mythic</button>
+</div>
+
+<div id="flowContainer">
+<div class="list" id="pkgList"></div>
+
+<div class="panel hidden" id="idPanel">
+<label class="lbl" for="idInp">Username / Player ID</label>
+<div class="row">
+<input class="inp" id="idInp" placeholder="Enter Player ID">
+<button class="btn btn-cyan" id="verifyBtn">Check ID</button>
+</div>
+<div class="msg" id="verifyMsg">Select a package first.</div>
+</div>
+
+<div class="panel hidden" id="payPanel">
+<div class="lbl">3. Payment Method</div>
+<div id="payList"></div>
+<label class="lbl" for="txInp">Transaction Reference</label>
+<input class="inp" id="txInp" placeholder="Enter TXN reference">
+<button class="submit" id="submitBtn" disabled>Confirm Order</button>
+</div>
+</div>
+
+<div class="receipt" id="receipt"></div>
+</section>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const API_CONFIG = {
+baseUrl:"https://YOUR-RENDER-SERVICE.onrender.com",
+verifyIdPath:"/api/verify-id",
+orderTopupPath:"/api/order-and-topup"
+};
+
+const tg = window.Telegram?.WebApp;
+if(tg){tg.ready();tg.expand();}
+
+const IMAGES = {
+pubg:"d700358872ea04fd5639226cd072d148.jpg",
+uc:"b0f92b68b7b143701d69c4a64fc31088.jpg",
+prime:"dba54ef63784faf071be9f6ff540c3e6.jpg",
+mythic:"b0f92b68b7b143701d69c4a64fc31088.jpg",
+freefire:"35bb5af231507e04fa472687d360b560.jpg",
+codm:"1be7801dfa5923d71cd1a15ce2684999.jpg",
+tiktok:"5d63c857404bab94c94a3f5b719628f2.jpg",
+cbe:"c34c9dbe2c4399ae7b16e460bde00818.jpg",
+telebirr:"c20328f3256d20e28b13dc2429e53d23.jpg"
+};
+
+const PAYMENTS = [
+{id:"cbe",title:"CBE",account:"1000670104994",holder:"MELAKU MESAY",img:IMAGES.cbe},
+{id:"telebirr",title:"Telebirr",account:"0907981883",holder:"MASAMO",img:IMAGES.telebirr}
+];
+
+const GAMES = [
+{
+id:"pubg",name:"PUBG Mobile",sub:"UC • Prime • Mythic",img:IMAGES.pubg,ph:"Player ID",
+categories:{
+uc:[
+{name:"60 UC",price:200,img:IMAGES.uc},
+{name:"120 UC",price:380,img:IMAGES.uc},
+{name:"180 UC",price:550,img:IMAGES.uc},
+{name:"325 UC",price:930,img:IMAGES.uc},
+{name:"385 UC",price:1100,img:IMAGES.uc},
+{name:"660 UC",price:1800,img:IMAGES.uc},
+{name:"720 UC",price:2000,img:IMAGES.uc},
+{name:"780 UC",price:2150,img:IMAGES.uc},
+{name:"985 UC",price:2750,img:IMAGES.uc},
+{name:"1800 UC",price:4450,img:IMAGES.uc},
+{name:"2125 UC",price:5400,img:IMAGES.uc},
+{name:"3850 UC",price:9000,img:IMAGES.uc}
+],
+prime:[
+{name:"Prime (1M)",price:200,img:IMAGES.prime},
+{name:"Prime (3M)",price:650,img:IMAGES.prime},
+{name:"Prime Plus (1M)",price:1800,img:IMAGES.prime},
+{name:"Prime (12M)",price:2250,img:IMAGES.prime},
+{name:"Prime Plus (6M)",price:10800,img:IMAGES.prime},
+{name:"Prime Plus (12M)",price:21500,img:IMAGES.prime}
+],
+mythic:[
+{name:"Mythic Emblem Pack",price:770,img:IMAGES.mythic}
+]
+}
+},
+{
+id:"freefire",name:"Free Fire",sub:"Diamonds",img:IMAGES.freefire,ph:"Player ID",
+packages:[
+{name:"110 Diamonds",price:250},
+{name:"231 Diamonds",price:500},
+{name:"583 Diamonds",price:1000},
+{name:"1188 Diamonds",price:2000},
+{name:"2420 Diamonds",price:3900}
+]
+},
+{
+id:"codm",name:"COD Mobile",sub:"CP Top-Up",img:IMAGES.codm,ph:"Player ID",
+packages:[
+{name:"420 CP",price:1000},
+{name:"880 CP",price:2000},
+{name:"2,400 CP",price:5000},
+{name:"5,000 CP",price:10000},
+{name:"10,800 CP",price:20000}
+]
+},
+{
+id:"tiktok",name:"TikTok Coins",sub:"Username",img:IMAGES.tiktok,ph:"@username",
+packages:[
+{name:"100 Coins",price:300},
+{name:"200 Coins",price:500},
+{name:"250 Coins",price:620},
+{name:"300 Coins",price:750},
+{name:"500 Coins",price:1200},
+{name:"800 Coins",price:1800},
+{name:"1,000 Coins",price:2250},
+{name:"1,500 Coins",price:3400},
+{name:"2,000 Coins",price:4500},
+{name:"2,500 Coins",price:5700},
+{name:"3,000 Coins",price:6900},
+{name:"4,000 Coins",price:8950}
+]
+}
+];
+
+let lang="am",game=null,tab="uc",pkg=null;
+let pay=PAYMENTS[0],verified=false,nick="";
+
+const el=id=>document.getElementById(id);
+
+function toast(message){
+const t=el("toast");
+t.textContent=message;
+t.classList.add("show");
+clearTimeout(window.__t);
+window.__t=setTimeout(()=>t.classList.remove("show"),2200);
+}
+
+function copyAcc(acc,title){
+if(navigator.clipboard){
+navigator.clipboard.writeText(acc).then(
+()=>toast("Copied: "+acc),
+()=>toast(title+": "+acc)
+);
+}else{
+toast(title+": "+acc);
+}
+}
+
+function renderGames(){
+el("gameGrid").innerHTML=GAMES.map(g=>`
+<button class="game-card" onclick="openGame('${g.id}')">
+<div class="game-img-wrap">
+<img src="${g.img}" alt="${g.name}">
+</div>
+<div class="game-name">${g.name}</div>
+<div class="game-sub">${g.sub}</div>
+<span class="game-open">OPEN &gt;</span>
+</button>
+`).join("");
+}
+
+function pkgs(){
+return game.id==="pubg"?game.categories[tab]:game.packages;
+}
+
+function renderPkgs(){
+el("pkgList").innerHTML=pkgs().map((p,i)=>`
+<div class="pkg ${pkg===p?"sel":""}" onclick="pickPkg(${i})">
+<div class="pkg-left">
+<img class="pkg-img" src="${p.img||game.img}">
+<b>${p.name}</b>
+</div>
+<div class="price">${p.price.toLocaleString()} ETB</div>
+</div>
+`).join("");
+}
+
+function renderPays(){
+el("payList").innerHTML=PAYMENTS.map(x=>`
+<div class="pay-card ${pay.id===x.id?"sel":""}" onclick="pickPay('${x.id}')">
+<div class="pay-left">
+<img class="pay-img" src="${x.img}">
+<div>
+<b>${x.title}</b><br>
+<span style="color:var(--cyan)">${x.account}</span><br>
+<small>${x.holder}</small>
+</div>
+</div>
+<button class="btn btn-cyan" onclick="event.stopPropagation();copyAcc('${x.account}','${x.title}')">Copy</button>
+</div>
+`).join("");
+}
+
+function syncOrder(){
+const hasPkg=Boolean(pkg);
+el("p1").className="pill "+(hasPkg?"done":"active");
+el("p2").className="pill "+(verified?"done":hasPkg?"active":"");
+el("p3").className="pill "+(verified?"active":"");
+el("idPanel").classList.toggle("hidden",!hasPkg);
+el("payPanel").classList.toggle("hidden",!(hasPkg&&verified));
+el("submitBtn").disabled=!(game&&pkg&&verified&&el("txInp").value.trim().length>=4);
+}
+
+window.openGame=function(id){
+game=GAMES.find(g=>g.id===id);
+tab="uc";pkg=null;verified=false;nick="";
+el("gameTitle").textContent=game.name;
+el("idInp").value="";
+el("idInp").placeholder=game.ph;
+el("txInp").value="";
+el("receipt").classList.remove("show");
+el("pubgTabs").classList.toggle("hidden",game.id!=="pubg");
+document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab==="uc"));
+renderPkgs();renderPays();syncOrder();
+el("gamesSec").classList.add("hidden");
+el("storeSec").classList.remove("hidden");
+};
+
+window.pickPkg=function(i){
+pkg=pkgs()[i];
+verified=false;nick="";
+el("idInp").value="";
+el("txInp").value="";
+el("verifyMsg").textContent="Package selected. Enter your ID.";
+el("receipt").classList.remove("show");
+renderPkgs();syncOrder();
+};
+
+window.pickPay=function(id){
+pay=PAYMENTS.find(x=>x.id===id);
+renderPays();syncOrder();
+};
+
+el("pubgTabs").addEventListener("click",e=>{
+const b=e.target.closest(".tab");
+if(!b)return;
+tab=b.dataset.tab;pkg=null;verified=false;nick="";
+el("idInp").value="";
+el("txInp").value="";
+document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));
+renderPkgs();syncOrder();
+});
+
+el("backBtn").addEventListener("click",()=>{
+el("storeSec").classList.add("hidden");
+el("gamesSec").classList.remove("hidden");
+});
+
+el("idInp").addEventListener("input",()=>{
+verified=false;nick="";
+el("verifyMsg").textContent="ID changed. Check again.";
+syncOrder();
+});
+
+el("txInp").addEventListener("input",syncOrder);
+
+el("verifyBtn").addEventListener("click",async()=>{
+if(!pkg)return toast("Select a package first");
+const pid=el("idInp").value.trim();
+if(pid.length<3)return toast("Enter your ID");
+
+el("verifyMsg").textContent="Checking ID...";
+
+try{
+if(API_CONFIG.baseUrl.includes("YOUR-RENDER-SERVICE")){
+return toast("Connect your ID verification API first");
+}
+
+const r=await fetch(API_CONFIG.baseUrl+API_CONFIG.verifyIdPath,{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({game:game.id,playerId:pid})
+});
+
+const d=await r.json();
+
+if(!r.ok||!d.valid){
+verified=false;
+el("verifyMsg").textContent="ID not verified";
+return syncOrder();
+}
+
+nick=d.nickname||pid;
+verified=true;
+el("verifyMsg").textContent="Verified: "+nick;
+syncOrder();
+
+}catch(e){
+verified=false;
+el("verifyMsg").textContent="Verification API error";
+syncOrder();
+}
+});
+
+el("submitBtn").addEventListener("click",async()=>{
+if(!game||!pkg||!verified)return;
+
+const code="ALX-"+Math.floor(100000+Math.random()*900000);
+
+const payload={
+orderCode:code,
+game:game.id,
+category:game.id==="pubg"?tab:"default",
+package:pkg.name,
+price:pkg.price,
+playerId:el("idInp").value.trim(),
+nickname:nick,
+paymentMethod:pay.id,
+txRef:el("txInp").value.trim()
+};
+
+if(API_CONFIG.baseUrl.includes("YOUR-RENDER-SERVICE")){
+return toast("Connect your order API first");
+}
+
+el("submitBtn").disabled=true;
+el("submitBtn").textContent="Submitting...";
+
+try{
+const r=await fetch(API_CONFIG.baseUrl+API_CONFIG.orderTopupPath,{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify(payload)
+});
+
+const d=await r.json();
+if(!r.ok)throw new Error(d.message||"Order failed");
+
+el("receipt").innerHTML=`
+<b>Order: ${code}</b><br>
+Status: ${d.status||"Submitted"}<br>
+${game.name} - ${pkg.name}<br>
+Price: ${pkg.price} ETB<br>
+Player ID: ${payload.playerId}<br>
+Payment: ${pay.title}<br>
+TXN: ${payload.txRef}
+`;
+el("receipt").classList.add("show");
+
+if(tg&&tg.sendData){
+tg.sendData(JSON.stringify(payload));
+}
+
+}catch(e){
+toast("Order error: "+e.message);
+}finally{
+el("submitBtn").disabled=false;
+el("submitBtn").textContent="Confirm Order";
+syncOrder();
+}
+});
+
+el("langBtn").addEventListener("click",()=>{
+lang=lang==="am"?"en":"am";
+el("submitBtn").textContent=lang==="am"?"ትዕዛዝ ያረጋግጡ":"Confirm Order";
+});
+
+renderGames();
+</script>
+</body>
+</html>
